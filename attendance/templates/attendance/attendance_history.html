@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block title %}Attendance History{% endblock %}
+{% block extra_css %}
+<style>
+    .badge-present { background-color: #2F6B4F; color: white; padding: 3px 8px; border-radius: 4px; font-size: 12px; }
+    .badge-absent { background-color: #C1502E; color: white; padding: 3px 8px; border-radius: 4px; font-size: 12px; }
+    .badge-late { background-color: #D9A441; color: #2B2B2B; padding: 3px 8px; border-radius: 4px; font-size: 12px; }
+</style>
+{% endblock %}
+{% block content %}
+<p class="page-eyebrow">Daily record</p>
+<h2>Attendance History</h2>
+
+<div class="card mb-3 mt-3">
+    <div class="card-body">
+        <form method="GET" class="row g-2">
+            <div class="col-md-3">
+                <input type="text" name="q" class="form-control" placeholder="Search student name..." value="{{ query }}">
+            </div>
+            <div class="col-md-2">
+                <select name="class_name" class="form-select">
+                    <option value="">-- All Classes --</option>
+                    {% for c in classes %}
+                    <option value="{{ c }}" {% if class_filter == c %}selected{% endif %}>{{ c }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <select name="status" class="form-select">
+                    <option value="">-- All Status --</option>
+                    <option value="present" {% if status_filter == 'present' %}selected{% endif %}>Present</option>
+                    <option value="absent" {% if status_filter == 'absent' %}selected{% endif %}>Absent</option>
+                    <option value="late" {% if status_filter == 'late' %}selected{% endif %}>Late</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <input type="date" name="date" class="form-control" value="{{ date_filter }}">
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">Filter</button>
+            </div>
+            <div class="col-md-1">
+                <a href="{% url 'attendance_history' %}" class="btn btn-secondary w-100">Clear</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <p class="text-muted mb-2">{{ records|length }} record(s) found</p>
+        <table class="table table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Date</th>
+                    <th>Student</th>
+                    <th>Class</th>
+                    <th>Status</th>
+                    <th>Taken By</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in records %}
+                <tr>
+                    <td>{{ record.date }}</td>
+                    <td>{{ record.student.first_name }} {{ record.student.last_name }}</td>
+                    <td>{{ record.student.class_name }}</td>
+                    <td><span class="badge-{{ record.status }}">{{ record.status }}</span></td>
+                    <td>{{ record.taken_by }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="text-center text-muted">No records found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

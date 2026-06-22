@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Add Student{% endblock %}
+{% block content %}
+<p class="page-eyebrow">Records</p>
+<h2>Add New Student</h2>
+<div class="card mt-3">
+    <div class="card-body">
+        <form method="POST">
+            {% csrf_token %}
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">First Name</label>
+                    <input type="text" name="first_name" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Last Name</label>
+                    <input type="text" name="last_name" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Date of Birth</label>
+                    <input type="date" name="date_of_birth" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Gender</label>
+                    <select name="gender" class="form-control" required>
+                        <option value="">-- Select --</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Class</label>
+                    <input type="text" name="class_name" class="form-control" placeholder="e.g. P3, S2" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Parent/Guardian Name</label>
+                    <input type="text" name="parent_name" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Parent Phone</label>
+                    <input type="text" name="parent_phone" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Parent Email (optional)</label>
+                    <input type="email" name="parent_email" class="form-control">
+                </div>
+                <div class="col-md-12 mb-3">
+                    <label class="form-label">Address (optional)</label>
+                    <textarea name="address" class="form-control" rows="2"></textarea>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Student</button>
+            <a href="{% url 'student_list' %}" class="btn btn-secondary ms-2">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

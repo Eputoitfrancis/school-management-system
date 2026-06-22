@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}Announcements{% endblock %}
+{% block extra_css %}
+<style>
+    .announcement-card {
+        border-left: 4px solid var(--gold);
+        padding: 16px 20px;
+        margin-bottom: 14px;
+        background: white;
+        border-radius: 6px;
+    }
+    .announcement-meta {
+        font-size: 12px;
+        color: #8a8578;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    .audience-badge {
+        font-size: 11px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        background: var(--cream);
+        border: 1px solid #e3dccf;
+    }
+</style>
+{% endblock %}
+{% block content %}
+<p class="page-eyebrow">Communication</p>
+<h2>Announcements</h2>
+
+{% if request.user.role == 'admin' %}
+<div class="card mb-4 mt-3">
+    <div class="card-body">
+        <h5>Post an Announcement</h5>
+        <form method="POST" class="mt-2">
+            {% csrf_token %}
+            <div class="mb-2">
+                <input type="text" name="title" class="form-control" placeholder="Title" required>
+            </div>
+            <div class="mb-2">
+                <textarea name="message" class="form-control" rows="3" placeholder="Write your announcement..." required></textarea>
+            </div>
+            <div class="row g-2 align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label">Audience</label>
+                    <select name="audience" class="form-select">
+                        <option value="all">Everyone</option>
+                        <option value="teachers">Teachers Only</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-primary">Post</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endif %}
+
+{% for a in announcements %}
+<div class="announcement-card">
+    <div class="d-flex justify-content-between">
+        <h5 class="mb-1">{{ a.title }}</h5>
+        <span class="audience-badge">{{ a.get_audience_display }}</span>
+    </div>
+    <p class="mb-1">{{ a.message }}</p>
+    <div class="announcement-meta">Posted by {{ a.posted_by.username }} — {{ a.date_posted|date:"d M Y, H:i" }}</div>
+</div>
+{% empty %}
+<p class="text-muted">No announcements yet.</p>
+{% endfor %}
+{% endblock %}

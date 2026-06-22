@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block title %}Fees Overview{% endblock %}
+{% block extra_css %}
+<style>
+    .balance-zero { color: #2F6B4F; font-weight: bold; }
+    .balance-due { color: #C1502E; font-weight: bold; }
+</style>
+{% endblock %}
+{% block content %}
+<p class="page-eyebrow">Finance</p>
+<h2>Fees Overview</h2>
+
+<div class="card mb-3 mt-3">
+    <div class="card-body">
+        <form method="GET" class="row g-2">
+            <div class="col-md-4">
+                <input type="text" name="q" class="form-control" placeholder="Search student name..." value="{{ query }}">
+            </div>
+            <div class="col-md-3">
+                <select name="class_name" class="form-select">
+                    <option value="">-- All Classes --</option>
+                    {% for c in classes %}
+                    <option value="{{ c }}" {% if class_filter == c %}selected{% endif %}>{{ c }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <select name="balance" class="form-select">
+                    <option value="">-- All Students --</option>
+                    <option value="defaulters" {% if balance_filter == 'defaulters' %}selected{% endif %}>Defaulters only</option>
+                    <option value="cleared" {% if balance_filter == 'cleared' %}selected{% endif %}>Cleared only</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">Filter</button>
+            </div>
+            <div class="col-md-1">
+                <a href="{% url 'fee_overview' %}" class="btn btn-secondary w-100">Clear</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <p class="text-muted mb-2">{{ data|length }} student(s) found</p>
+        <table class="table table-hover">
+            <thead class="table-dark">
+                <tr><th>#</th><th>Student</th><th>Class</th><th>Expected</th><th>Paid</th><th>Balance</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+                {% for row in data %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ row.student.first_name }} {{ row.student.last_name }}</td>
+                    <td>{{ row.student.class_name }}</td>
+                    <td>{{ row.expected }}</td>
+                    <td>{{ row.paid }}</td>
+                    <td class="{% if row.balance > 0 %}balance-due{% else %}balance-zero{% endif %}">{{ row.balance }}</td>
+                    <td><a href="{% url 'student_fee_detail' row.student.id %}" class="btn btn-sm btn-info">View</a></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="7" class="text-center text-muted">No students found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

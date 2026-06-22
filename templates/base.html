@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}School Management System{% endblock %}</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1B2A4A;
+            --gold: #D9A441;
+            --cream: #F7F3EC;
+            --green: #2F6B4F;
+            --terracotta: #C1502E;
+            --charcoal: #2B2B2B;
+        }
+        body {
+            background-color: var(--cream);
+            color: var(--charcoal);
+            font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+        }
+        h1, h2, h3, h4, .brand-font {
+            font-family: Georgia, 'Times New Roman', serif;
+        }
+        .sidebar {
+            height: 100vh;
+            background-color: var(--navy);
+            color: #cfd6e4;
+            padding: 0;
+            position: fixed;
+            width: 230px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        .sidebar-header {
+            padding: 24px 20px;
+            border-bottom: 3px solid var(--gold);
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(217,164,65,0.06),
+                rgba(217,164,65,0.06) 1px,
+                transparent 1px,
+                transparent 10px
+            );
+        }
+        .sidebar-header .crest {
+            width: 38px;
+            height: 38px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Georgia, serif;
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+        .sidebar-header h4 {
+            color: white;
+            font-size: 16px;
+            margin: 0;
+            letter-spacing: 0.5px;
+        }
+        .sidebar-header span {
+            font-size: 11px;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .sidebar-nav {
+            padding: 16px 0;
+            flex: 1;
+        }
+        .sidebar-nav a {
+            color: #cfd6e4;
+            text-decoration: none;
+            display: block;
+            padding: 11px 20px;
+            font-size: 14px;
+            border-left: 3px solid transparent;
+            transition: all 0.15s ease;
+        }
+        .sidebar-nav a:hover, .sidebar-nav a.active {
+            color: white;
+            background-color: rgba(217,164,65,0.12);
+            border-left: 3px solid var(--gold);
+        }
+        .sidebar-footer {
+            padding: 16px 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .sidebar-footer a {
+            color: #e8a9a9;
+            text-decoration: none;
+            font-size: 13px;
+        }
+        .main-content { margin-left: 230px; padding: 32px 36px; }
+        .page-eyebrow {
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 12px;
+            color: var(--gold);
+            font-weight: 600;
+        }
+        .card {
+            border: 1px solid #e3dccf;
+            border-radius: 8px;
+            box-shadow: none;
+        }
+        .btn-primary {
+            background-color: var(--navy);
+            border-color: var(--navy);
+        }
+        .btn-primary:hover {
+            background-color: #142038;
+            border-color: #142038;
+        }
+        .stat-card {
+            border-radius: 8px;
+            padding: 22px;
+            color: white;
+            margin-bottom: 20px;
+            border: none;
+        }
+        .stat-card h3 { font-family: Georgia, serif; font-size: 32px; margin-bottom: 4px; }
+        .stat-card p { font-size: 13px; opacity: 0.85; margin: 0; text-transform: uppercase; letter-spacing: 0.5px; }
+        table th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+        @media print {
+            .sidebar, .no-print { display: none; }
+            .main-content { margin-left: 0; }
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div class="sidebar no-print">
+        <div class="sidebar-header">
+            <div class="crest">S</div>
+            <h4>School System</h4>
+            <span>{{ request.user.role|default:"Guest" }}</span>
+        </div>
+        <div class="sidebar-nav">
+            <a href="{% if request.user.role == 'admin' %}{% url 'admin_dashboard' %}{% else %}{% url 'teacher_dashboard' %}{% endif %}">Dashboard</a>
+            <a href="{% url 'student_list' %}">Students</a>
+            <a href="{% url 'teacher_list' %}">Teachers</a>
+            <a href="{% url 'take_attendance' %}">Attendance</a>
+            <a href="{% url 'attendance_history' %}">Attendance history</a>
+            <a href="{% url 'subject_list' %}">Subjects</a>
+            <a href="{% url 'enter_grades' %}">Enter grades</a>
+            <a href="{% url 'report_card_list' %}">Report cards</a>
+            <a href="{% url 'fee_structure_list' %}">Fee structure</a>
+            <a href="{% url 'fee_overview' %}">Fees overview</a>
+            <a href="{% url 'announcement_list' %}">Announcements</a>
+            <a href="{% url 'inbox' %}">Inbox</a>
+        </div>
+        <div class="sidebar-footer">
+            <a href="{% url 'logout' %}">Log out</a>
+        </div>
+    </div>
+    <div class="main-content">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

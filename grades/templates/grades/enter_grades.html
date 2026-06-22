@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Enter Grades{% endblock %}
+{% block content %}
+<p class="page-eyebrow">Curriculum</p>
+<h2>Enter Grades</h2>
+<div class="card mt-3">
+    <div class="card-body">
+        <form method="POST">
+            {% csrf_token %}
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label class="form-label">Subject</label>
+                    <select name="subject" class="form-select" required>
+                        <option value="">-- Select Subject --</option>
+                        {% for subject in subjects %}
+                        <option value="{{ subject.id }}">{{ subject.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Term</label>
+                    <select name="term" class="form-select" required>
+                        <option value="term1">Term 1</option>
+                        <option value="term2">Term 2</option>
+                        <option value="term3">Term 3</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Year</label>
+                    <input type="number" name="year" class="form-control" value="2026" required>
+                </div>
+            </div>
+            <table class="table">
+                <thead class="table-dark">
+                    <tr><th>#</th><th>Student</th><th>Class</th><th>Score (out of 100)</th></tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ student.first_name }} {{ student.last_name }}</td>
+                        <td>{{ student.class_name }}</td>
+                        <td>
+                            <input type="number" step="0.01" min="0" max="100" name="score_{{ student.id }}" class="form-control form-control-sm" placeholder="e.g. 75">
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4" class="text-center text-muted">No students found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <button type="submit" class="btn btn-primary">Save Grades</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

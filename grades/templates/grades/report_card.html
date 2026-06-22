@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Report Card{% endblock %}
+{% block extra_css %}
+<style>
+    .report-header { text-align: center; border-bottom: 3px solid #1B2A4A; padding-bottom: 15px; margin-bottom: 20px; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="card p-4">
+    <div class="report-header">
+        <h2>School Management System</h2>
+        <h4>Student Report Card</h4>
+    </div>
+    <div class="row mb-4">
+        <div class="col-md-6"><strong>Name:</strong> {{ student.first_name }} {{ student.last_name }}</div>
+        <div class="col-md-6"><strong>Class:</strong> {{ student.class_name }}</div>
+    </div>
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Subject</th>
+                <th>Term</th>
+                <th>Year</th>
+                <th>Score</th>
+                <th>Grade</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for grade in grades %}
+            <tr>
+                <td>{{ grade.subject.name }}</td>
+                <td>{{ grade.get_term_display }}</td>
+                <td>{{ grade.year }}</td>
+                <td>{{ grade.score }}</td>
+                <td><strong>{{ grade.grade_display }}</strong></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" class="text-center text-muted">No grades recorded yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <button class="btn btn-primary no-print mt-3" onclick="window.print()">Print Report Card</button>
+    <a href="{% url 'report_card_list' %}" class="btn btn-secondary no-print mt-3">← Back</a>
+</div>
+{% endblock %}

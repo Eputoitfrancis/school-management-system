@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Edit Teacher{% endblock %}
+{% block content %}
+<p class="page-eyebrow">Staff</p>
+<h2>Edit Teacher</h2>
+<div class="card mt-3">
+    <div class="card-body">
+        <form method="POST">
+            {% csrf_token %}
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Username</label>
+                    <input type="text" class="form-control" value="{{ teacher.username }}" disabled>
+                    <small class="text-muted">Username cannot be changed.</small>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">New Password (leave blank to keep current)</label>
+                    <input type="password" name="password" class="form-control">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">First Name</label>
+                    <input type="text" name="first_name" class="form-control" value="{{ teacher.first_name }}" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Last Name</label>
+                    <input type="text" name="last_name" class="form-control" value="{{ teacher.last_name }}" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email" class="form-control" value="{{ teacher.email }}">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Phone</label>
+                    <input type="text" name="phone" class="form-control" value="{{ teacher.phone|default:'' }}">
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Update Teacher</button>
+            <a href="{% url 'teacher_list' %}" class="btn btn-secondary ms-2">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

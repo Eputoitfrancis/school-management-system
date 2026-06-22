@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<p class="page-eyebrow">Overview</p>
+<h2>Welcome, {{ request.user.username }}</h2>
+<p class="text-muted">Administrator Dashboard</p>
+<div class="row mt-4">
+    <div class="col-md-3">
+        <div class="stat-card" style="background-color:#1B2A4A;">
+            <h3>{{ total_students }}</h3>
+            <p>Total Students</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card" style="background-color:#2F6B4F;">
+            <h3>{{ total_teachers }}</h3>
+            <p>Total Teachers</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card" style="background-color:#D9A441; color:#2B2B2B;">
+            <h3>0</h3>
+            <p>Total Classes</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card" style="background-color:#C1502E;">
+            <h3>0</h3>
+            <p>Fee Defaulters</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
